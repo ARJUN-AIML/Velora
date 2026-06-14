@@ -1,0 +1,417 @@
+@import url('https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700;800&family=DM+Sans:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap');
+@import "tailwindcss";
+
+:root {
+  --void:    #04060f;
+  --glass:   rgba(255, 255, 255, 0.04);
+  --glass2:  rgba(255, 255, 255, 0.07);
+  --border:  rgba(255, 255, 255, 0.08);
+  --border2: rgba(99, 102, 241, 0.3);
+  --node:    #6366f1;
+  --pulse:   #8b5cf6;
+  --plasma:  #a78bfa;
+  --text:    #f1f5f9;
+  --muted:   #64748b;
+  --subtle:  #94a3b8;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+html, body, #root {
+  min-height: 100vh;
+  background: var(--void);
+  color: var(--text);
+  font-family: 'DM Sans', sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* ── Scrollbar ── */
+::-webkit-scrollbar { width: 4px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: var(--border2); border-radius: 2px; }
+
+/* ── Glass card ── */
+.glass-card {
+  background: var(--glass);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+}
+
+.glass-card-bright {
+  background: var(--glass2);
+  backdrop-filter: blur(24px);
+  -webkit-backdrop-filter: blur(24px);
+  border: 1px solid var(--border2);
+  border-radius: 16px;
+}
+
+/* ── Glow ── */
+.glow-node {
+  box-shadow: 0 0 24px rgba(99, 102, 241, 0.25),
+              0 0 48px rgba(99, 102, 241, 0.1);
+}
+.glow-text {
+  text-shadow: 0 0 20px rgba(167, 139, 250, 0.6);
+}
+
+/* ── Textarea reset ── */
+textarea {
+  background: transparent;
+  border: none;
+  outline: none;
+  resize: none;
+  color: var(--text);
+  font-family: 'DM Sans', sans-serif;
+  font-size: 1rem;
+  line-height: 1.7;
+  width: 100%;
+}
+textarea::placeholder { color: var(--muted); }
+
+/* ── Button base ── */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 16px;
+  border-radius: 10px;
+  border: 1px solid var(--border);
+  background: var(--glass);
+  color: var(--subtle);
+  font-family: 'DM Sans', sans-serif;
+  font-size: 0.875rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  user-select: none;
+}
+.btn:hover {
+  border-color: var(--border2);
+  color: var(--text);
+  background: var(--glass2);
+}
+.btn:disabled {
+  opacity: 0.35;
+  cursor: not-allowed;
+}
+
+.btn-primary {
+  background: linear-gradient(135deg, var(--node), var(--pulse));
+  border: none;
+  color: white;
+  font-weight: 600;
+  padding: 10px 24px;
+  box-shadow: 0 4px 20px rgba(99, 102, 241, 0.35);
+}
+.btn-primary:hover {
+  background: linear-gradient(135deg, #7274f8, var(--plasma));
+  box-shadow: 0 4px 28px rgba(99, 102, 241, 0.5);
+  color: white;
+}
+
+/* ── Animate in ── */
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(12px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+.anim-fadeup { animation: fadeUp 0.4s ease forwards; }
+
+@keyframes pulse-ring {
+  0%   { transform: scale(0.95); opacity: 0.8; }
+  50%  { transform: scale(1.05); opacity: 0.4; }
+  100% { transform: scale(0.95); opacity: 0.8; }
+}
+
+/* ── Mobile Responsiveness ── */
+@media (max-width: 600px) {
+  .btn {
+    padding: 8px 12px;
+    font-size: 0.8rem;
+  }
+  .btn-primary {
+    padding: 9px 16px;
+  }
+  textarea {
+    font-size: 16px; /* Prevents auto-zoom on iOS */
+  }
+}
+
+/* ── Translation Panel: stack text areas vertically on mobile ── */
+.translation-text-row {
+  display: flex;
+}
+@media (max-width: 640px) {
+  .translation-text-row {
+    flex-direction: column;
+  }
+  .translation-output-area {
+    border-left: none !important;
+    border-top: 1px solid var(--border);
+  }
+}
+
+/* ── Language Row: wrap on small screens ── */
+.language-row {
+  display: flex;
+  align-items: flex-end;
+  gap: 10px;
+  padding: 16px 16px 0;
+  flex-wrap: wrap;
+}
+@media (max-width: 480px) {
+  .language-row {
+    gap: 8px;
+  }
+}
+
+/* ── Action Bar: wrap buttons on mobile ── */
+.action-bar {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 14px 16px;
+  border-top: 1px solid var(--border);
+  flex-wrap: wrap;
+}
+
+/* ── Navbar: compact on mobile ── */
+.navbar-subtitle {
+  display: block;
+}
+@media (max-width: 480px) {
+  .navbar-subtitle {
+    display: none;
+  }
+}
+
+/* ── Layout Redesign & Prominence ── */
+.hero-section {
+  text-align: center;
+  margin-bottom: 8px; /* Closer to workspace on desktop */
+}
+
+.layout-container {
+  width: 100%;
+  max-width: 900px;
+}
+
+/* 1024px — slight expansion */
+@media (min-width: 1024px) {
+  .layout-container {
+    max-width: 880px;
+  }
+}
+
+/* 1366px — ~75% of viewport */
+@media (min-width: 1366px) {
+  .layout-container {
+    max-width: 1024px;
+  }
+}
+
+/* 1536px — ~72% of viewport */
+@media (min-width: 1536px) {
+  .layout-container {
+    max-width: 1100px;
+  }
+}
+
+/* 1920px — ~70% of viewport */
+@media (min-width: 1920px) {
+  .layout-container {
+    max-width: 1344px;
+  }
+  .layout-container textarea {
+    font-size: 1.1rem;
+  }
+}
+
+/* 2560px — ~65% of viewport */
+@media (min-width: 2560px) {
+  .layout-container {
+    max-width: 1664px;
+  }
+  .layout-container textarea {
+    font-size: 1.2rem;
+  }
+}
+
+/* ── Workspace card fills full width of container ── */
+.workspace-card {
+  width: 100%;
+  overflow: hidden;
+}
+
+/* ════════════════════════════════════════════════════════════
+   MOBILE ONLY  ≤ 640px
+   Zero impact on desktop / tablet (all min-width rules above).
+   ════════════════════════════════════════════════════════════ */
+
+@media (max-width: 640px) {
+
+  /* ── Main container: override inline clamp padding
+         so workspace reaches 95-98 vw                    ── */
+  .layout-main {
+    padding-top: 10px !important;
+    padding-bottom: 16px !important;
+    padding-left: 10px !important;
+    padding-right: 10px !important;
+    box-sizing: border-box !important;
+    /* Ensure hero text is never clipped at the top */
+    overflow: visible !important;
+  }
+
+  /* ── Workspace card: full width of container ── */
+  .workspace-card {
+    width: 100% !important;
+    max-width: 100% !important;
+    border-radius: 12px;
+  }
+
+  /* ── Hero: reduce height to give workspace more room ── */
+  .hero-section {
+    margin-bottom: 10px !important;
+    /* Prevent navbar overlap – ensure enough top clearance */
+    padding-top: 0 !important;
+  }
+  .hero-title {
+    font-size: 1.3rem !important;
+    line-height: 1.25 !important;
+    margin-bottom: 4px !important;
+    letter-spacing: -0.02em !important;
+    /* Never clip — allow full height */
+    overflow: visible !important;
+    white-space: normal !important;
+  }
+  .hero-subtitle {
+    font-size: 0.76rem !important;
+    line-height: 1.45 !important;
+    /* Allow subtitle to wrap so no clipping */
+    white-space: normal !important;
+    overflow: visible !important;
+  }
+
+  /* ── Language row: full-width vertical stack ── */
+  .language-row {
+    flex-direction: column !important;
+    align-items: stretch !important;
+    gap: 8px !important;
+    padding: 12px 12px 0 !important;
+  }
+  .language-row > div {
+    flex: 1 1 100% !important;
+    width: 100% !important;
+    min-width: 0 !important;
+  }
+  /* Swap button row: center horizontally */
+  .language-row > div:nth-child(2) {
+    display: flex !important;
+    justify-content: center !important;
+  }
+
+  /* ── Text panels: taller on mobile ── */
+  .translation-text-row > div {
+    min-height: 150px !important;
+  }
+
+  /* ── Action bar ── */
+  .action-bar {
+    padding: 10px 12px !important;
+    gap: 6px !important;
+  }
+  .action-bar .btn-primary {
+    flex: 1 1 100% !important;
+    justify-content: center !important;
+  }
+
+  /* ── TTS warning: allow wrapping ── */
+  div[style*="rgba(245,158,11,0.08)"] {
+    align-items: flex-start !important;
+    white-space: normal !important;
+    overflow: visible !important;
+    height: auto !important;
+    flex-wrap: wrap !important;
+  }
+}
+
+/* ── 430px (large phones: Pixel 7, iPhone 14 Plus) ── */
+@media (max-width: 430px) {
+  .layout-main {
+    padding-left: 9px !important;
+    padding-right: 9px !important;
+  }
+  .hero-title {
+    font-size: 1.25rem !important;
+  }
+}
+
+/* ── 390px (iPhone 14 Pro) ── */
+@media (max-width: 390px) {
+  .layout-main {
+    padding-left: 8px !important;
+    padding-right: 8px !important;
+    padding-top: 8px !important;
+  }
+  .hero-title {
+    font-size: 1.2rem !important;
+  }
+  .hero-subtitle {
+    font-size: 0.73rem !important;
+  }
+}
+
+/* ── 375px (iPhone SE / 12 mini) ── */
+@media (max-width: 375px) {
+  .layout-main {
+    padding-left: 8px !important;
+    padding-right: 8px !important;
+  }
+  .hero-title {
+    font-size: 1.15rem !important;
+  }
+  .hero-subtitle {
+    font-size: 0.71rem !important;
+  }
+  .language-row {
+    padding: 10px 10px 0 !important;
+  }
+  .action-bar {
+    padding: 8px 10px !important;
+  }
+}
+
+/* ── 320px (absolute minimum) ── */
+@media (max-width: 320px) {
+  .layout-main {
+    padding-left: 6px !important;
+    padding-right: 6px !important;
+    padding-top: 6px !important;
+  }
+  .workspace-card {
+    border-radius: 10px;
+  }
+  .hero-title {
+    font-size: 1.05rem !important;
+    letter-spacing: -0.01em !important;
+  }
+  .hero-subtitle {
+    font-size: 0.68rem !important;
+  }
+  .language-row {
+    gap: 6px !important;
+    padding: 8px 8px 0 !important;
+  }
+  .action-bar {
+    padding: 8px !important;
+    gap: 4px !important;
+  }
+  .btn {
+    padding: 7px 10px !important;
+    font-size: 0.78rem !important;
+  }
+  .btn-primary {
+    padding: 8px 12px !important;
+  }
+}
